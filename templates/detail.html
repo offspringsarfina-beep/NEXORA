@@ -1,0 +1,61 @@
+
+{{define "content"}}
+<article class="detail-page">
+  <a href="/games">← Retour aux jeux</a>
+
+  <h1>{{.Game.Name}}</h1>
+
+  {{if .Game.BackgroundImage}}
+    <img src="{{.Game.BackgroundImage}}" alt="{{.Game.Name}}" loading="lazy">
+  {{else}}
+    <div class="no-image">Pas d'image disponible</div>
+  {{end}}
+
+  <h2>Informations</h2>
+
+  <p>
+    <strong>Date de sortie :</strong>
+    {{if .Game.Released}}{{.Game.Released}}{{else}}Inconnue{{end}}
+  </p>
+
+  <p><strong>Note :</strong> ★ {{.Game.Rating}} / 5</p>
+
+  <p><strong>Metacritic :</strong> {{.Game.Metacritic}}</p>
+
+  <h2>Description</h2>
+
+  {{if .Game.DescriptionRaw}}
+    <p>{{.Game.DescriptionRaw}}</p>
+  {{else if .Game.Description}}
+    <p>{{.Game.Description}}</p>
+  {{else}}
+    <p>Aucune description disponible.</p>
+  {{end}}
+
+  <h2>Plateformes</h2>
+  {{if .Game.Platforms}}
+    <ul>
+      {{range .Game.Platforms}}
+        <li>{{.Platform.Name}}</li>
+      {{end}}
+    </ul>
+  {{else}}
+    <p>Plateformes inconnues.</p>
+  {{end}}
+
+  <h2>Genres</h2>
+  {{if .Game.Genres}}
+    <ul>
+      {{range .Game.Genres}}
+        <li>{{.Name}}</li>
+      {{end}}
+    </ul>
+  {{else}}
+    <p>Genres inconnus.</p>
+  {{end}}
+
+  {{if .Game.Website}}
+    <p><a href="{{.Game.Website}}" target="_blank" rel="noopener noreferrer">Site officiel du jeu</a></p>
+  {{end}}
+</article>
+{{end}}

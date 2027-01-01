@@ -1,0 +1,21 @@
+
+Home
+ · HTML
+{{define "content"}}
+<h1>Bienvenue sur NEXORA</h1>
+<p>Explore {{.Total}} jeux vidéo : recherche, filtre par plateforme, année ou note, et garde tes préférés.</p>
+<p><a class="btn" href="/games">Voir tous les jeux</a></p>
+ 
+<div class="grid">
+  {{range .Featured}}
+  <a class="card-link" href="/games/{{.ID}}">
+    <article class="card">
+      {{if .BackgroundImage}}<img src="{{.BackgroundImage}}" alt="{{.Name}}" loading="lazy">{{else}}<div class="no-image">Pas d'image</div>{{end}}
+      <h2>{{.Name}}</h2>
+      <p>{{if .Released}}Sortie : {{.Released}}{{else}}Date de sortie inconnue{{end}}</p>
+      <p><span class="badge">★ {{.Rating}}</span></p>
+    </article>
+  </a>
+  {{end}}
+</div>
+{{end}}

@@ -1,0 +1,94 @@
+Games
+ · HTML
+{{define "content"}}
+<h1>{{.Title}}</h1>
+ 
+<form class="filters" method="get" action="{{.Action}}">
+  <label class="search-field">Recherche
+    <input type="search" name="q" value="{{.F.Query}}" placeholder="Nom, genre, plateforme…">
+  </label>
+ 
+  <label>Plateforme
+    <select name="platform">
+      <option value="">Toutes</option>
+      {{range .Platforms}}<option value="{{.}}" {{if eq . $.F.Platform}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+ 
+  {{if .Genres}}
+  <label>Genre
+    <select name="genre">
+      <option value="">Tous</option>
+      {{range .Genres}}<option value="{{.}}" {{if eq . $.F.Genre}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+  {{end}}
+ 
+  <label>Année
+    <select name="year">
+      <option value="">Toutes</option>
+      {{range .Years}}<option value="{{.}}" {{if eq . $.F.Year}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+ 
+  <label>Note minimale
+    <select name="min_rating">
+      <option value="">Toutes</option>
+      {{range .RatingChoices}}<option value="{{.}}" {{if eq . $.F.MinRating}}selected{{end}}>{{.}} ★ et +</option>{{end}}
+    </select>
+  </label>
+ 
+  <label>Par page
+    <select name="per_page">
+      {{range .PerPageChoices}}<option value="{{.}}" {{if eq . $.PerPage}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+ 
+  <button class="btn" type="submit">Appliquer</button>
+</form>
+ 
+{{if .Active}}
+<div class="chips">
+  {{range .Active}}<a class="chip" href="{{.RemoveURL}}">{{.Label}} ✕</a>{{end}}
+  <a class="chip clear" href="{{.ResetURL}}">Tout effacer</a>
+</div>
+{{end}}
+ 
+<p class="result-count">{{.Total}} jeu(x) trouvé(s) sur {{.AllCount}}</p>
+ 
+{{if not .Games}}
+<div class="empty">
+  <p>Aucun jeu ne correspond à ta recherche.</p>
+  <a class="btn" href="{{.ResetURL}}">Réinitialiser</a>
+</div>
+{{else}}
+<div class="grid">
+  {{range .Games}}
+  <a class="card-link" href="/games/{{.ID}}">
+    <article class="card">
+      {{if .BackgroundImage}}<img src="{{.BackgroundImage}}" alt="{{.Name}}" loading="lazy">{{else}}<div class="no-image">Pas d'image</div>{{end}}
+      <h2>{{.Name}}</h2>
+      <p>{{if .Released}}Sortie : {{.Released}}{{else}}Date de sortie inconnue{{end}}</p>
+      <p>
+        <span class="badge">★ {{.Rating}}</span>
+        {{range .Genres}}<span class="badge genre">{{.Name}}</span>{{end}}
+      </p>
+    </article>
+  </a>
+  {{end}}
+</div>
+{{end}}
+ 
+{{if gt .Pagination.TotalPages 1}}
+<nav class="pagination" aria-label="Pagination">
+  {{if .PrevURL}}<a href="{{.PrevURL}}">← Précédent</a>{{end}}
+  {{range .PageLinks}}
+    {{if .Gap}}<span class="gap">…</span>
+    {{else if .Current}}<span class="current">{{.Label}}</span>
+    {{else}}<a href="{{.URL}}">{{.Label}}</a>{{end}}
+  {{end}}
+  {{if .NextURL}}<a href="{{.NextURL}}">Suivant →</a>{{end}}
+</nav>
+<p class="result-count">Page {{.Pagination.Page}} sur {{.Pagination.TotalPages}}</p>
+{{end}}
+{{end}}

@@ -1,0 +1,18 @@
+
+
+Header
+ · HTML
+{{define "header"}}
+<header>
+  <a href="/" class="logo">NEXORA</a>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/games">Jeux</a>
+  </nav>
+  <form class="nav-search" action="/search" method="get">
+    <input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher un jeu">
+    <button class="btn" type="submit">OK</button>
+  </form>
+</header>
+{{end}}
+ 
