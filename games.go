@@ -37,6 +37,7 @@ type GamesPageData struct {
 	PrevURL        string
 	NextURL        string
 	Pagination     Pagination
+	FavoriteIDs    map[int]bool
 }
 
 // pageURL construit un lien qui conserve recherche, filtres et nombre par page.
@@ -133,6 +134,11 @@ func gamesHandler(w http.ResponseWriter, r *http.Request) {
 			title = "Résultats pour « " + f.Query + " »"
 		}
 	}
+	favorites, err := getFavorites()
+	if err != nil {
+		renderError(w, http.StatusInternalServerError, "Impossible de lire les favoris.")
+		return
+	}
 
 	data := GamesPageData{
 		Title:          title,
@@ -150,6 +156,7 @@ func gamesHandler(w http.ResponseWriter, r *http.Request) {
 		Active:         activeFilters(path, f, perPage),
 		ResetURL:       path,
 		Pagination:     pg,
+		FavoriteIDs:    favoriteIDs(favorites),
 	}
 
 	link := func(p int) string { return pageURL(path, f, perPage, p) }

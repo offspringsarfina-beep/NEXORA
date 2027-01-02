@@ -1,0 +1,47 @@
+{{define "content"}}
+<h1>Mes favoris</h1>
+
+<p class="result-count">{{.Total}} jeu(x) dans les favoris</p>
+
+{{if not .Games}}
+<div class="empty">
+  <h2>Aucun favori pour le moment</h2>
+  <p>Retrouve tes jeux préférés en les ajoutant à tes favoris.</p>
+  <a class="btn" href="/games">Découvrir les jeux</a>
+</div>
+{{else}}
+<div class="grid">
+  {{range .Games}}
+  <div class="game-card-item">
+    <a class="card-link" href="/games/{{.ID}}">
+      <article class="card">
+        {{if .BackgroundImage}}
+          <img src="{{.BackgroundImage}}" alt="{{.Name}}" loading="lazy">
+        {{else}}
+          <div class="no-image">Pas d'image</div>
+        {{end}}
+
+        <h2>{{.Name}}</h2>
+
+        <p>
+          {{if .Released}}
+            Sortie : {{.Released}}
+          {{else}}
+            Date de sortie inconnue
+          {{end}}
+        </p>
+
+        <p><span class="badge">★ {{.Rating}}</span></p>
+      </article>
+    </a>
+
+    <form class="favorite-form" method="post" action="/favorites/remove">
+      <input type="hidden" name="id" value="{{.ID}}">
+      <input type="hidden" name="return" value="/favorites">
+      <button class="btn favorite-btn" type="submit">Retirer des favoris</button>
+    </form>
+  </div>
+  {{end}}
+</div>
+{{end}}
+{{end}}

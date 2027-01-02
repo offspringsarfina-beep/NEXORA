@@ -21,11 +21,17 @@ func main() {
 	}()
 
 	mux := http.NewServeMux()
+
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
 	mux.HandleFunc("/", homeHandler)
 	mux.HandleFunc("/games", gamesHandler)
 	mux.HandleFunc("/search", gamesHandler)
 	mux.HandleFunc("/games/{id}", gameDetailHandler)
+
+	mux.HandleFunc("/favorites", favoritesHandler)
+	mux.HandleFunc("/favorites/add", favoriteAddHandler)
+	mux.HandleFunc("/favorites/remove", favoriteRemoveHandler)
 
 	log.Println("Serveur lancé sur http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", mux))

@@ -1,4 +1,3 @@
-
 {{define "content"}}
 <article class="detail-page">
   <a href="/games">← Retour aux jeux</a>
@@ -11,6 +10,14 @@
     <div class="no-image">Pas d'image disponible</div>
   {{end}}
 
+  <form class="favorite-form detail-favorite" method="post" action="{{if .IsFavorite}}/favorites/remove{{else}}/favorites/add{{end}}">
+    <input type="hidden" name="id" value="{{.Game.ID}}">
+    <input type="hidden" name="return" value="/games/{{.Game.ID}}">
+    <button class="btn favorite-btn" type="submit">
+      {{if .IsFavorite}}Retirer des favoris{{else}}Ajouter aux favoris{{end}}
+    </button>
+  </form>
+
   <h2>Informations</h2>
 
   <p>
@@ -19,7 +26,6 @@
   </p>
 
   <p><strong>Note :</strong> ★ {{.Game.Rating}} / 5</p>
-
   <p><strong>Metacritic :</strong> {{.Game.Metacritic}}</p>
 
   <h2>Description</h2>

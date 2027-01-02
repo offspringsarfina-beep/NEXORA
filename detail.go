@@ -7,7 +7,8 @@ import (
 )
 
 type DetailPageData struct {
-	Game Game
+	Game       Game
+	IsFavorite bool
 }
 
 func gameDetailHandler(w http.ResponseWriter, r *http.Request) {
@@ -34,5 +35,14 @@ func gameDetailHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	render(w, "detail.html", DetailPageData{Game: game})
+	favorites, err := getFavorites()
+	if err != nil {
+		renderError(w, http.StatusInternalServerError, "Impossible de lire les favoris.")
+		return
+	}
+
+	render(w, "detail.html", DetailPageData{
+		Game:       game,
+		IsFavorite: favoriteIDs(favorites)[game.ID],
+	})
 }

@@ -257,4 +257,33 @@ input[type="search"]:focus, select:focus { outline: 2px solid var(--cyan); }
     object-fit: cover;
     border-radius: 12px;
 }
- 
+
+/* ---------- Système de favoris ---------- */
+
+.game-card-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.game-card-item .card-link {
+    display: block;
+}
+
+.favorite-form {
+    margin: 0 0.5rem;
+}
+
+.favorite-btn {
+    width: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--violet));
+}
+
+.favorite-btn:hover {
+    box-shadow: 0 0 18px var(--pink);
+}
+
+.detail-favorite {
+    margin: 1.5rem 0;
+    max-width: 260px;
+}
